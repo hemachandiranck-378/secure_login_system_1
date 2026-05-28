@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Secure Login{% endblock %}
+
+{% block content %}
+<div class="content-wrapper" style="max-width: 800px; width: 100%;">
+    <div class="glass-card fade-in dashboard-card mx-auto">
+        <div class="d-flex justify-content-between align-items-center mb-6" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="gradient-text m-0" style="margin: 0;">Dashboard</h2>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary" style="width: auto;">Logout</a>
+        </div>
+        
+        <div class="mb-6 p-4" style="background: rgba(255,255,255,0.05); border-radius: var(--border-radius);">
+            <h3 class="mb-2">Welcome, {{ user.username }}!</h3>
+            <p class="subtitle">You have successfully logged in to the secure application.</p>
+        </div>
+
+        <div class="security-section">
+            <h3 class="mb-4">Security Settings</h3>
+            
+            <div class="d-flex align-items-center justify-content-between p-4" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--card-border); border-radius: var(--border-radius); background: rgba(0,0,0,0.2);">
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        Two-Factor Authentication (2FA)
+                        {% if user.is_2fa_enabled %}
+                        <span style="font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; background: rgba(16, 185, 129, 0.2); color: var(--success-color); border: 1px solid rgba(16, 185, 129, 0.4);">Enabled</span>
+                        {% else %}
+                        <span style="font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; background: rgba(239, 68, 68, 0.2); color: var(--danger-color); border: 1px solid rgba(239, 68, 68, 0.4);">Disabled</span>
+                        {% endif %}
+                    </h4>
+                    <p class="subtitle m-0" style="margin: 0;">Add an extra layer of security to your account.</p>
+                </div>
+                
+                {% if not user.is_2fa_enabled %}
+                <a href="{{ url_for('setup_2fa') }}" class="btn btn-primary" style="width: auto;">Enable 2FA</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

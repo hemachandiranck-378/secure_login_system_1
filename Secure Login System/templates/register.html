@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Secure Login{% endblock %}
+
+{% block content %}
+<div class="glass-card fade-in">
+    <div class="text-center mb-6">
+        <h2 class="gradient-text">Create Account</h2>
+        <p class="subtitle">Join our secure platform today.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('register') }}" id="register-form">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" class="form-control" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required minlength="8" autocomplete="new-password">
+            <small class="subtitle" style="font-size: 0.75rem; margin-top: 0.25rem; display: block;">Must be at least 8 characters long.</small>
+        </div>
+        
+        <div class="form-group mb-6">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" required minlength="8" autocomplete="new-password">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+    
+    <div class="text-center mt-4 pt-4" style="border-top: 1px solid var(--card-border);">
+        <p class="subtitle">Already have an account? <a href="{{ url_for('login') }}" class="link">Login here</a></p>
+    </div>
+</div>
+{% endblock %}

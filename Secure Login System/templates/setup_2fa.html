@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Setup 2FA - Secure Login{% endblock %}
+
+{% block content %}
+<div class="glass-card fade-in text-center">
+    <h2 class="gradient-text mb-4">Setup Two-Factor Authentication</h2>
+    <p class="subtitle mb-6">Scan the QR code with your authenticator app (e.g., Google Authenticator, Authy).</p>
+
+    <div class="qr-container mb-6 p-4" style="background: white; border-radius: var(--border-radius); display: inline-block;">
+        <img src="{{ url_for('get_qrcode') }}" alt="QR Code" style="width: 200px; height: 200px;">
+    </div>
+    
+    <div class="mb-6">
+        <p class="subtitle mb-2">Or enter this code manually:</p>
+        <code style="background: rgba(0,0,0,0.3); padding: 0.5rem 1rem; border-radius: 4px; font-family: monospace; font-size: 1.1rem; letter-spacing: 2px;">{{ secret }}</code>
+    </div>
+
+    <form method="POST" action="{{ url_for('setup_2fa') }}">
+        <div class="form-group mb-6 text-center">
+            <label for="token">Enter the 6-digit code to verify:</label>
+            <input type="text" id="token" name="token" class="form-control text-center mx-auto" required pattern="[0-9]{6}" maxlength="6" placeholder="000000" style="max-width: 200px; font-size: 1.5rem; letter-spacing: 0.25rem; margin: 0 auto;">
+        </div>
+        
+        <div class="row">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Verify & Enable</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

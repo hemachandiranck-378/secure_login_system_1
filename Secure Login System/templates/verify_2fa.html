@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify 2FA - Secure Login{% endblock %}
+
+{% block content %}
+<div class="glass-card fade-in text-center">
+    <div class="icon-container mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-icon"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+    </div>
+    
+    <h2 class="gradient-text mb-4">Two-Factor Authentication</h2>
+    <p class="subtitle mb-6">Please enter the 6-digit code from your authenticator app to continue.</p>
+
+    <form method="POST" action="{{ url_for('verify_2fa') }}">
+        <div class="form-group mb-6 text-center">
+            <input type="text" id="token" name="token" class="form-control text-center" required pattern="[0-9]{6}" maxlength="6" placeholder="000000" style="font-size: 1.5rem; letter-spacing: 0.25rem;">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Verify Code</button>
+    </form>
+    
+    <div class="text-center mt-4 pt-4" style="border-top: 1px solid var(--card-border);">
+        <a href="{{ url_for('login') }}" class="link">Back to Login</a>
+    </div>
+</div>
+{% endblock %}
